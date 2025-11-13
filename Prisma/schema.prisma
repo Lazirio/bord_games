@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Game {
+  id            Int      @id @map("bgg_id")
+  name          String
+  yearPublished Int?     @map("year_published")
+  minPlayers    Int      @map("min_players")
+  maxPlayers    Int      @map("max_players")
+  playTime      Int?     @map("play_time")
+  minAge        Int?     @map("min_age")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("games")
+}
